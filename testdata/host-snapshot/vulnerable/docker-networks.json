@@ -1,0 +1,77 @@
+[
+  {
+    "Id": "htnetedge0000000000000000000000000000000000000000000000000000001",
+    "Name": "ht-edge",
+    "Driver": "bridge",
+    "Scope": "local",
+    "Internal": false,
+    "EnableIPv6": false,
+    "IPAM": {
+      "Driver": "default",
+      "Config": [
+        {
+          "Subnet": "172.30.0.0/24",
+          "Gateway": "172.30.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.enable_icc": "true",
+      "com.docker.network.bridge.name": "br-ht-edge"
+    },
+    "Labels": {
+      "com.docker.compose.network": "ht-edge",
+      "com.docker.compose.project": "hoptruth-lab"
+    }
+  },
+  {
+    "Id": "htneta0000000000000000000000000000000000000000000000000000000002",
+    "Name": "ht-net-a",
+    "Driver": "bridge",
+    "Scope": "local",
+    "Internal": false,
+    "EnableIPv6": false,
+    "IPAM": {
+      "Driver": "default",
+      "Config": [
+        {
+          "Subnet": "172.28.0.0/24",
+          "Gateway": "172.28.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.enable_icc": "false",
+      "com.docker.network.bridge.name": "br-ht-net-a"
+    },
+    "Labels": {
+      "com.docker.compose.network": "ht-net-a",
+      "com.docker.compose.project": "hoptruth-lab"
+    }
+  },
+  {
+    "Id": "htnetb0000000000000000000000000000000000000000000000000000000003",
+    "Name": "ht-net-b",
+    "Driver": "bridge",
+    "Scope": "local",
+    "Internal": false,
+    "EnableIPv6": false,
+    "IPAM": {
+      "Driver": "default",
+      "Config": [
+        {
+          "Subnet": "172.29.0.0/24",
+          "Gateway": "172.29.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.enable_icc": "false",
+      "com.docker.network.bridge.name": "br-ht-net-b"
+    },
+    "Labels": {
+      "com.docker.compose.network": "ht-net-b",
+      "com.docker.compose.project": "hoptruth-lab"
+    }
+  }
+]

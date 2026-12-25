@@ -1,0 +1,7 @@
+[
+  {"dst": "default", "gateway": "192.0.2.1", "dev": "eth0", "table": "main", "protocol": "static", "metric": 100},
+  {"dst": "192.0.2.0/24", "dev": "eth0", "table": "main", "protocol": "kernel", "scope": "link", "prefsrc": "192.0.2.10"},
+  {"dst": "172.28.0.0/24", "dev": "br-ht-net-a", "table": "main", "protocol": "kernel", "scope": "link", "prefsrc": "172.28.0.1"},
+  {"dst": "172.29.0.0/24", "dev": "br-ht-net-b", "table": "main", "protocol": "kernel", "scope": "link", "prefsrc": "172.29.0.1"},
+  {"dst": "172.30.0.0/24", "dev": "br-ht-edge", "table": "main", "protocol": "kernel", "scope": "link", "prefsrc": "172.30.0.1"}
+]

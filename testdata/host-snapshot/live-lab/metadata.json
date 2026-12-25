@@ -1,0 +1,7 @@
+{
+  "schema_version": "1",
+  "scenario": "live-lab",
+  "captured": true,
+  "synthetic": false,
+  "notes": "Captured from live ht-lab netns + hoptruth-lab Docker Compose stack; sanitized (no public IPs, real hostnames, or real MACs)"
+}

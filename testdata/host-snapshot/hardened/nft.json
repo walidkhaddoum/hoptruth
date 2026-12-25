@@ -1,0 +1,11 @@
+{
+  "nftables": [
+    {
+      "metainfo": {
+        "version": "1.1.6",
+        "release_name": "synthetic-fixture",
+        "json_schema_version": 1
+      }
+    }
+  ]
+}

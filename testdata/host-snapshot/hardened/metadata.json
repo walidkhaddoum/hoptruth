@@ -1,0 +1,6 @@
+{
+  "schema_version": "1",
+  "scenario": "hardened",
+  "synthetic": true,
+  "notes": "SYNTHETIC hardened fixture generated without root sudo access; remediated bindings, DOCKER-USER drops, and docker.sock mount removed"
+}

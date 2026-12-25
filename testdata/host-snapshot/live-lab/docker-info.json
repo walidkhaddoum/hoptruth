@@ -1,0 +1,11 @@
+{
+  "ID": "HTLAB-LIVE",
+  "Name": "ht-lab-host",
+  "ServerVersion": "28.5.2+dfsg4",
+  "Driver": "overlay2",
+  "SecurityOptions": [
+    "name=apparmor",
+    "name=seccomp,profile=builtin",
+    "name=cgroupns"
+  ]
+}

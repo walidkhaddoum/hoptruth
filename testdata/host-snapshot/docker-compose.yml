@@ -1,0 +1,87 @@
+name: hoptruth-lab
+
+networks:
+  ht-edge:
+    name: ht-edge
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "true"
+  ht-net-a:
+    name: ht-net-a
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+  ht-net-b:
+    name: ht-net-b
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+
+services:
+  ht-traefik:
+    image: traefik:v3
+    container_name: ht-traefik
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=ht-edge"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "127.0.0.1:18080:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - ht-edge
+
+  ht-whoami-protected:
+    image: traefik/whoami
+    container_name: ht-whoami-protected
+    ports:
+      - "127.0.0.1:18081:80"
+    networks:
+      - ht-edge
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ht-admin.rule=Host(`admin.hoptruth.local`) && PathPrefix(`/admin`)"
+      - "traefik.http.routers.ht-admin.entrypoints=web"
+      - "traefik.http.routers.ht-admin.priority=100"
+      - "traefik.http.routers.ht-admin.middlewares=ht-auth"
+      # Synthetic fixture htpasswd hash (user: admin, pass: test)
+      - "traefik.http.middlewares.ht-auth.basicauth.users=admin:$$apr1$$H6uskkkW$$IgXLP6ewTrSuBkTrqE8wj/"
+      - "traefik.http.services.ht-admin.loadbalancer.server.port=80"
+
+  ht-whoami-catchall:
+    image: traefik/whoami
+    container_name: ht-whoami-catchall
+    networks:
+      - ht-edge
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ht-catchall.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.ht-catchall.entrypoints=web"
+      - "traefik.http.routers.ht-catchall.priority=1"
+      - "traefik.http.services.ht-catchall.loadbalancer.server.port=80"
+
+  ht-ufw-victim:
+    image: traefik/whoami
+    container_name: ht-ufw-victim
+    ports:
+      - "0.0.0.0:8080:8080"
+    networks:
+      - ht-net-a
+
+  ht-dockersock:
+    image: traefik/whoami
+    container_name: ht-dockersock
+    ports:
+      - "0.0.0.0:9000:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    networks:
+      - ht-net-a
+
+  ht-isolated-peer:
+    image: traefik/whoami
+    container_name: ht-isolated-peer
+    networks:
+      - ht-net-b

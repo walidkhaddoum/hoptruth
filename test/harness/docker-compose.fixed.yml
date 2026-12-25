@@ -1,0 +1,5 @@
+services:
+  ht-sock-exposed:
+    ports: !override
+      - "127.0.0.1:9000:80"
+    volumes: !reset []

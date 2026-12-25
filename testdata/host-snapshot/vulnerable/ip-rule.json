@@ -1,0 +1,5 @@
+[
+  {"priority": 0, "src": "all", "table": "local", "family": "inet"},
+  {"priority": 32766, "src": "all", "table": "main", "family": "inet"},
+  {"priority": 32767, "src": "all", "table": "default", "family": "inet"}
+]

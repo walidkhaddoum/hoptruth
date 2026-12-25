@@ -1,0 +1,71 @@
+[
+  {
+    "ifindex": 1,
+    "ifname": "lo",
+    "flags": ["LOOPBACK", "UP", "LOWER_UP"],
+    "mtu": 65536,
+    "qdisc": "noqueue",
+    "operstate": "UNKNOWN",
+    "link_type": "loopback"
+  },
+  {
+    "ifindex": 2,
+    "ifname": "eth0",
+    "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"],
+    "mtu": 1500,
+    "qdisc": "fq_codel",
+    "operstate": "UP",
+    "link_type": "ether"
+  },
+  {
+    "ifindex": 3,
+    "ifname": "br-ht-edge",
+    "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"],
+    "mtu": 1500,
+    "qdisc": "noqueue",
+    "operstate": "UP",
+    "link_type": "ether"
+  },
+  {
+    "ifindex": 4,
+    "ifname": "br-ht-net-a",
+    "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"],
+    "mtu": 1500,
+    "qdisc": "noqueue",
+    "operstate": "UP",
+    "link_type": "ether"
+  },
+  {
+    "ifindex": 5,
+    "ifname": "br-ht-net-b",
+    "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"],
+    "mtu": 1500,
+    "qdisc": "noqueue",
+    "operstate": "UP",
+    "link_type": "ether"
+  },
+  {
+    "ifindex": 6,
+    "ifname": "veth-ht-ebpf",
+    "master": "br-ht-net-a",
+    "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"],
+    "mtu": 1500,
+    "qdisc": "clsact",
+    "operstate": "UP",
+    "link_type": "ether",
+    "tc_filters": [
+      {
+        "direction": "ingress",
+        "protocol": "all",
+        "pref": 49152,
+        "kind": "bpf",
+        "chain": 0,
+        "options": {
+          "handle": "0x1",
+          "name": "dummy_clsact",
+          "direct-action": true
+        }
+      }
+    ]
+  }
+]

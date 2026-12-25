@@ -1,0 +1,102 @@
+name: hoptruth-lab
+
+networks:
+  ht-edge:
+    name: ht-edge
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "true"
+  ht-isolated-a:
+    name: ht-isolated-a
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+  ht-isolated-b:
+    name: ht-isolated-b
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+
+services:
+  ht-traefik:
+    image: traefik:v3
+    container_name: ht-traefik
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=ht-edge"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "127.0.0.1:18080:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - ht-edge
+
+  ht-whoami-protected:
+    image: traefik/whoami
+    container_name: ht-whoami-protected
+    ports:
+      # Intentionally exposed directly on loopback to verify Direct Backend Port Reachability probe (#1)
+      - "127.0.0.1:18081:80"
+    networks:
+      - ht-edge
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ht-admin.rule=Host(`admin.hoptruth.local`) && PathPrefix(`/admin`)"
+      - "traefik.http.routers.ht-admin.entrypoints=web"
+      - "traefik.http.routers.ht-admin.priority=100"
+      - "traefik.http.routers.ht-admin.middlewares=ht-auth"
+      # Basic-auth credentials for synthetic lab testing only (user: admin, pass: test)
+      - "traefik.http.middlewares.ht-auth.basicauth.users=admin:$$apr1$$H6uskkkW$$IgXLP6ewTrSuBkTrqE8wj/"
+      - "traefik.http.services.ht-admin.loadbalancer.server.port=80"
+
+  ht-whoami-catchall:
+    image: traefik/whoami
+    container_name: ht-whoami-catchall
+    networks:
+      - ht-edge
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ht-catchall.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.ht-catchall.entrypoints=web"
+      - "traefik.http.routers.ht-catchall.priority=1"
+      - "traefik.http.services.ht-catchall.loadbalancer.server.port=80"
+
+  ht-desync-backend:
+    image: python:3-alpine
+    container_name: ht-desync-backend
+    command: ["python3", "/app/desync_server.py"]
+    ports:
+      # Exposed directly on loopback to test Probe #3 (forwarded identity header spoof desync)
+      - "127.0.0.1:18082:80"
+    volumes:
+      - ./desync_server.py:/app/desync_server.py:ro
+    networks:
+      - ht-edge
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.ht-desync.rule=Host(`desync.hoptruth.local`) && PathPrefix(`/desync`)"
+      - "traefik.http.routers.ht-desync.entrypoints=web"
+      - "traefik.http.routers.ht-desync.priority=100"
+      - "traefik.http.routers.ht-desync.middlewares=ht-desync-auth"
+      # Basic-auth credentials for synthetic lab testing only (user: admin, pass: test)
+      - "traefik.http.middlewares.ht-desync-auth.basicauth.users=admin:$$apr1$$H6uskkkW$$IgXLP6ewTrSuBkTrqE8wj/"
+      - "traefik.http.services.ht-desync.loadbalancer.server.port=80"
+
+  ht-sock-exposed:
+    image: traefik/whoami
+    container_name: ht-sock-exposed
+    ports:
+      # Synthetic lab target: 0.0.0.0:9000 + RW docker.sock mount, whoami has no shell/exec surface
+      - "0.0.0.0:9000:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:rw
+    networks:
+      - ht-isolated-a
+
+  ht-isolated-peer:
+    image: traefik/whoami
+    container_name: ht-isolated-peer
+    networks:
+      - ht-isolated-b

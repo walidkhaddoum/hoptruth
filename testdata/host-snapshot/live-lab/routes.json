@@ -1,0 +1,128 @@
+[
+  {
+    "dst": "10.200.1.0/24",
+    "dev": "ht-veth1",
+    "protocol": "kernel",
+    "scope": "link",
+    "prefsrc": "10.200.1.2",
+    "flags": []
+  },
+  {
+    "dst": "10.200.2.0/24",
+    "dev": "ht-br0",
+    "protocol": "kernel",
+    "scope": "link",
+    "prefsrc": "10.200.2.1",
+    "flags": []
+  },
+  {
+    "type": "local",
+    "dst": "10.200.1.2",
+    "dev": "ht-veth1",
+    "table": "local",
+    "protocol": "kernel",
+    "scope": "host",
+    "prefsrc": "10.200.1.2",
+    "flags": []
+  },
+  {
+    "type": "broadcast",
+    "dst": "10.200.1.255",
+    "dev": "ht-veth1",
+    "table": "local",
+    "protocol": "kernel",
+    "scope": "link",
+    "prefsrc": "10.200.1.2",
+    "flags": []
+  },
+  {
+    "type": "local",
+    "dst": "10.200.2.1",
+    "dev": "ht-br0",
+    "table": "local",
+    "protocol": "kernel",
+    "scope": "host",
+    "prefsrc": "10.200.2.1",
+    "flags": []
+  },
+  {
+    "type": "broadcast",
+    "dst": "10.200.2.255",
+    "dev": "ht-br0",
+    "table": "local",
+    "protocol": "kernel",
+    "scope": "link",
+    "prefsrc": "10.200.2.1",
+    "flags": []
+  },
+  {
+    "type": "local",
+    "dst": "127.0.0.0/8",
+    "dev": "lo",
+    "table": "local",
+    "protocol": "kernel",
+    "scope": "host",
+    "prefsrc": "127.0.0.1",
+    "flags": []
+  },
+  {
+    "type": "local",
+    "dst": "127.0.0.1",
+    "dev": "lo",
+    "table": "local",
+    "protocol": "kernel",
+    "scope": "host",
+    "prefsrc": "127.0.0.1",
+    "flags": []
+  },
+  {
+    "type": "broadcast",
+    "dst": "127.255.255.255",
+    "dev": "lo",
+    "table": "local",
+    "protocol": "kernel",
+    "scope": "link",
+    "prefsrc": "127.0.0.1",
+    "flags": []
+  },
+  {
+    "type": "local",
+    "dst": "::1",
+    "dev": "lo",
+    "table": "local",
+    "protocol": "kernel",
+    "metric": 0,
+    "flags": [],
+    "pref": "medium"
+  },
+  {
+    "type": "multicast",
+    "dst": "ff00::/8",
+    "dev": "ht-veth1",
+    "table": "local",
+    "protocol": "kernel",
+    "metric": 256,
+    "flags": [],
+    "pref": "medium"
+  },
+  {
+    "type": "multicast",
+    "dst": "ff00::/8",
+    "dev": "ht-br0",
+    "table": "local",
+    "protocol": "kernel",
+    "metric": 256,
+    "flags": [],
+    "pref": "medium"
+  },
+  {
+    "type": "multicast",
+    "dst": "ff00::/8",
+    "dev": "ht-ceth0",
+    "table": "local",
+    "protocol": "kernel",
+    "metric": 256,
+    "flags": [],
+    "pref": "medium"
+  }
+]

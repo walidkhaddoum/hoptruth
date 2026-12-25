@@ -1,0 +1,83 @@
+[
+  {
+    "Id": "51bbec38bcc4e68d222d715e37d5511e6d106cb280bb358a7cf4428d62876ad2",
+    "Name": "ht-edge",
+    "Driver": "bridge",
+    "Scope": "local",
+    "Internal": false,
+    "EnableIPv6": false,
+    "IPAM": {
+      "Driver": "default",
+      "Options": null,
+      "Config": [
+        {
+          "Subnet": "172.20.0.0/16",
+          "Gateway": "172.20.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.enable_icc": "true"
+    },
+    "Labels": {
+      "com.docker.compose.config-hash": "e1070b680c4a6ec08bfea698f455a52bb850d8038721cfb665bb535f156379bb",
+      "com.docker.compose.network": "ht-edge",
+      "com.docker.compose.project": "hoptruth-lab",
+      "com.docker.compose.version": "2.40.3"
+    }
+  },
+  {
+    "Id": "df5fb8d60aa9d4874303e187159fafc044ab0ee9a4e5d262c864531f62c82fef",
+    "Name": "ht-isolated-a",
+    "Driver": "bridge",
+    "Scope": "local",
+    "Internal": false,
+    "EnableIPv6": false,
+    "IPAM": {
+      "Driver": "default",
+      "Options": null,
+      "Config": [
+        {
+          "Subnet": "172.18.0.0/16",
+          "Gateway": "172.18.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.enable_icc": "false"
+    },
+    "Labels": {
+      "com.docker.compose.config-hash": "62d73fc40346b25daa8020d1ec906c486e6ae15c9bdeaef5a8c5cb6aaa0f7b89",
+      "com.docker.compose.network": "ht-isolated-a",
+      "com.docker.compose.project": "hoptruth-lab",
+      "com.docker.compose.version": "2.40.3"
+    }
+  },
+  {
+    "Id": "58df8199e37758f56ebd9cc8962339efba35332005f56b5c54ddaf7402a7d52e",
+    "Name": "ht-isolated-b",
+    "Driver": "bridge",
+    "Scope": "local",
+    "Internal": false,
+    "EnableIPv6": false,
+    "IPAM": {
+      "Driver": "default",
+      "Options": null,
+      "Config": [
+        {
+          "Subnet": "172.19.0.0/16",
+          "Gateway": "172.19.0.1"
+        }
+      ]
+    },
+    "Options": {
+      "com.docker.network.bridge.enable_icc": "false"
+    },
+    "Labels": {
+      "com.docker.compose.config-hash": "b18a06bf8579da5034267a74a906f12b2f42c0e5b1559a9094a236d44990a4fc",
+      "com.docker.compose.network": "ht-isolated-b",
+      "com.docker.compose.project": "hoptruth-lab",
+      "com.docker.compose.version": "2.40.3"
+    }
+  }
+]

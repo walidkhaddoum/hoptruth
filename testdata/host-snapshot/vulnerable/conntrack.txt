@@ -1,0 +1,2 @@
+ipv4     2 tcp      6 431999 ESTABLISHED src=198.51.100.50 dst=192.0.2.10 sport=51234 dport=8080 src=172.28.0.10 dst=198.51.100.50 sport=8080 dport=51234 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 431999 ESTABLISHED src=198.51.100.51 dst=192.0.2.10 sport=51235 dport=9000 src=172.28.0.11 dst=198.51.100.51 sport=80 dport=51235 [ASSURED] mark=0 zone=0 use=2

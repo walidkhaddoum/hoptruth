@@ -1,0 +1,9 @@
+{
+  "all": 1,
+  "default": 1,
+  "eth0": 1,
+  "br-ht-edge": 0,
+  "br-ht-net-a": 0,
+  "br-ht-net-b": 0,
+  "veth-ht-ebpf": 0
+}

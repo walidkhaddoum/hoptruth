@@ -1,0 +1,308 @@
+[
+  {
+    "Id": "htctr00000000000000000000000000000000000000000000000000000000001",
+    "Name": "/ht-traefik",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 4801
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.service": "ht-traefik"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-edge",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18080"
+          }
+        ]
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/var/run/docker.sock",
+        "Destination": "/var/run/docker.sock",
+        "RW": false,
+        "Mode": "ro"
+      }
+    ],
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18080"
+          }
+        ]
+      },
+      "Networks": {
+        "ht-edge": {
+          "NetworkID": "htnetedge0000000000000000000000000000000000000000000000000000001",
+          "IPAddress": "172.30.0.2",
+          "IPPrefixLen": 24,
+          "Gateway": "172.30.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "htctr00000000000000000000000000000000000000000000000000000000002",
+    "Name": "/ht-whoami-protected",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 4802
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.service": "ht-whoami-protected",
+        "traefik.enable": "true",
+        "traefik.http.routers.ht-admin.rule": "Host(`admin.hoptruth.local`) && PathPrefix(`/admin`)",
+        "traefik.http.routers.ht-admin.entrypoints": "web",
+        "traefik.http.routers.ht-admin.priority": "100",
+        "traefik.http.routers.ht-admin.middlewares": "ht-auth",
+        "traefik.http.middlewares.ht-auth.basicauth.users": "admin:$apr1$H6uskkkW$IgXLP6ewTrSuBkTrqE8wj/",
+        "traefik.http.services.ht-admin.loadbalancer.server.port": "80"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-edge",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18081"
+          }
+        ]
+      }
+    },
+    "Mounts": [],
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18081"
+          }
+        ]
+      },
+      "Networks": {
+        "ht-edge": {
+          "NetworkID": "htnetedge0000000000000000000000000000000000000000000000000000001",
+          "IPAddress": "172.30.0.3",
+          "IPPrefixLen": 24,
+          "Gateway": "172.30.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "htctr00000000000000000000000000000000000000000000000000000000003",
+    "Name": "/ht-whoami-catchall",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 4803
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.service": "ht-whoami-catchall",
+        "traefik.enable": "true",
+        "traefik.http.routers.ht-catchall.rule": "PathPrefix(`/`)",
+        "traefik.http.routers.ht-catchall.entrypoints": "web",
+        "traefik.http.routers.ht-catchall.priority": "1",
+        "traefik.http.services.ht-catchall.loadbalancer.server.port": "80"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-edge",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {}
+    },
+    "Mounts": [],
+    "NetworkSettings": {
+      "Ports": {},
+      "Networks": {
+        "ht-edge": {
+          "NetworkID": "htnetedge0000000000000000000000000000000000000000000000000000001",
+          "IPAddress": "172.30.0.4",
+          "IPPrefixLen": 24,
+          "Gateway": "172.30.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "htctr00000000000000000000000000000000000000000000000000000000004",
+    "Name": "/ht-ufw-victim",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 4812
+    },
+    "Config": {
+      "ExposedPorts": {
+        "8080/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.service": "ht-ufw-victim"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-net-a",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {
+        "8080/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "8080"
+          }
+        ]
+      }
+    },
+    "Mounts": [],
+    "NetworkSettings": {
+      "Ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "8080"
+          }
+        ]
+      },
+      "Networks": {
+        "ht-net-a": {
+          "NetworkID": "htneta0000000000000000000000000000000000000000000000000000000002",
+          "IPAddress": "172.28.0.10",
+          "IPPrefixLen": 24,
+          "Gateway": "172.28.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "htctr00000000000000000000000000000000000000000000000000000000005",
+    "Name": "/ht-dockersock",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 4820
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.service": "ht-dockersock"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-net-a",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {
+        "80/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "9000"
+          }
+        ]
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/var/run/docker.sock",
+        "Destination": "/var/run/docker.sock",
+        "RW": true,
+        "Mode": "rw"
+      }
+    ],
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "9000"
+          }
+        ]
+      },
+      "Networks": {
+        "ht-net-a": {
+          "NetworkID": "htneta0000000000000000000000000000000000000000000000000000000002",
+          "IPAddress": "172.28.0.11",
+          "IPPrefixLen": 24,
+          "Gateway": "172.28.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "htctr00000000000000000000000000000000000000000000000000000000006",
+    "Name": "/ht-isolated-peer",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 4830
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.service": "ht-isolated-peer"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-net-b",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {}
+    },
+    "Mounts": [],
+    "NetworkSettings": {
+      "Ports": {},
+      "Networks": {
+        "ht-net-b": {
+          "NetworkID": "htnetb0000000000000000000000000000000000000000000000000000000003",
+          "IPAddress": "172.29.0.10",
+          "IPPrefixLen": 24,
+          "Gateway": "172.29.0.1"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "inode": 100421,
+    "pid": 4810,
+    "comm": "docker-proxy",
+    "cmdline": "/usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 8080 -container-ip 172.28.0.10 -container-port 8080",
+    "uid": 0
+  },
+  {
+    "inode": 100422,
+    "pid": 4811,
+    "comm": "docker-proxy",
+    "cmdline": "/usr/bin/docker-proxy -proto tcp -host-ip 0.0.0.0 -host-port 9000 -container-ip 172.28.0.11 -container-port 80",
+    "uid": 0
+  },
+  {
+    "inode": 100423,
+    "pid": 4801,
+    "comm": "traefik",
+    "cmdline": "traefik --entrypoints.web.address=:80",
+    "uid": 0
+  },
+  {
+    "inode": 100424,
+    "pid": 4802,
+    "comm": "whoami",
+    "cmdline": "/whoami --port 80",
+    "uid": 0
+  },
+  {
+    "inode": 100425,
+    "pid": 4812,
+    "comm": "whoami",
+    "cmdline": "/whoami --port 8080",
+    "uid": 0
+  },
+  {
+    "inode": 100426,
+    "pid": 4820,
+    "comm": "whoami",
+    "cmdline": "/whoami --port 80",
+    "uid": 0
+  },
+  {
+    "inode": 100427,
+    "pid": 4801,
+    "comm": "traefik",
+    "cmdline": "traefik --entrypoints.web.address=:80",
+    "uid": 0
+  },
+  {
+    "inode": 100428,
+    "pid": 4802,
+    "comm": "whoami",
+    "cmdline": "/whoami --port 80",
+    "uid": 0
+  }
+]

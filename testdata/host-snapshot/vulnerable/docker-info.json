@@ -1,0 +1,9 @@
+{
+  "ID": "HTLAB001",
+  "Name": "ht-lab-host",
+  "ServerVersion": "28.0.0",
+  "Driver": "overlay2",
+  "SecurityOptions": [
+    "name=seccomp,profile=builtin"
+  ]
+}

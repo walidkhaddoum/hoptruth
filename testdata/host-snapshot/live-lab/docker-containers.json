@@ -1,0 +1,414 @@
+[
+  {
+    "Id": "47f79ed79b0b87470c0ad38df3affff802280844c7f0f62ed9ba85d76849af33",
+    "Name": "/ht-traefik",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 1205038
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.config-hash": "f062c334623e4d3a64317614779203aa60972c22062988bb1e49772f3e20363a",
+        "com.docker.compose.container-number": "1",
+        "com.docker.compose.depends_on": "",
+        "com.docker.compose.image": "sha256:9f6c66fbd3466464626ff2f584026e83e034af24e77ba2fe3ba328eb6a07a2a5",
+        "com.docker.compose.oneoff": "False",
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.project.config_files": "/opt/hoptruth/test/harness/docker-compose.yml",
+        "com.docker.compose.project.working_dir": "/opt/hoptruth/test/harness",
+        "com.docker.compose.service": "ht-traefik",
+        "com.docker.compose.version": "2.40.3",
+        "org.opencontainers.image.description": "A modern reverse-proxy",
+        "org.opencontainers.image.documentation": "https://docs.traefik.io",
+        "org.opencontainers.image.source": "https://github.com/traefik/traefik",
+        "org.opencontainers.image.title": "Traefik",
+        "org.opencontainers.image.url": "https://traefik.io",
+        "org.opencontainers.image.vendor": "Traefik Labs",
+        "org.opencontainers.image.version": "v3.8.2"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-edge",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18080"
+          }
+        ]
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/var/run/docker.sock",
+        "Destination": "/var/run/docker.sock",
+        "RW": false,
+        "Mode": "ro"
+      }
+    ],
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18080"
+          }
+        ]
+      },
+      "Networks": {
+        "ht-edge": {
+          "NetworkID": "51bbec38bcc4e68d222d715e37d5511e6d106cb280bb358a7cf4428d62876ad2",
+          "IPAddress": "172.20.0.5",
+          "IPPrefixLen": 16,
+          "Gateway": "172.20.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "655151bde3ea02382436d58e31abef9d990a97be1c2db12a76940c4c8a66737d",
+    "Name": "/ht-whoami-protected",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 1205099
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.config-hash": "ef8da07437388330590788976db2c29afd2527fa8b73346bfd9b577ce984cf03",
+        "com.docker.compose.container-number": "1",
+        "com.docker.compose.depends_on": "",
+        "com.docker.compose.image": "sha256:cd370f99dbfb63a9541c3787c576352d0d22e78fa33ef9d831f97cbeee9667e9",
+        "com.docker.compose.oneoff": "False",
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.project.config_files": "/opt/hoptruth/test/harness/docker-compose.yml",
+        "com.docker.compose.project.working_dir": "/opt/hoptruth/test/harness",
+        "com.docker.compose.service": "ht-whoami-protected",
+        "com.docker.compose.version": "2.40.3",
+        "org.opencontainers.image.created": "2026-07-29T15:40:56Z",
+        "org.opencontainers.image.description": "Tiny Go webserver that prints OS information and HTTP request to output",
+        "org.opencontainers.image.documentation": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.revision": "1ce75d01b6978863647da42557a707a479da3a51",
+        "org.opencontainers.image.source": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.title": "whoami",
+        "org.opencontainers.image.url": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.version": "1.12.0",
+        "traefik.enable": "true",
+        "traefik.http.middlewares.ht-auth.basicauth.users": "admin:$apr1$H6uskkkW$IgXLP6ewTrSuBkTrqE8wj/",
+        "traefik.http.routers.ht-admin.entrypoints": "web",
+        "traefik.http.routers.ht-admin.middlewares": "ht-auth",
+        "traefik.http.routers.ht-admin.priority": "100",
+        "traefik.http.routers.ht-admin.rule": "Host(`admin.hoptruth.local`) && PathPrefix(`/admin`)",
+        "traefik.http.services.ht-admin.loadbalancer.server.port": "80"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-edge",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18081"
+          }
+        ]
+      }
+    },
+    "Mounts": [],
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18081"
+          }
+        ]
+      },
+      "Networks": {
+        "ht-edge": {
+          "NetworkID": "51bbec38bcc4e68d222d715e37d5511e6d106cb280bb358a7cf4428d62876ad2",
+          "IPAddress": "172.20.0.4",
+          "IPPrefixLen": 16,
+          "Gateway": "172.20.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "d38f989b967bbd2e07efad166c19a55e16821312b98f27cd433eb15667931ce4",
+    "Name": "/ht-whoami-catchall",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 1204929
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.config-hash": "beef3d4a6942fe78f63c478dc822dcc85e941476cdbc6b652a505aee16228767",
+        "com.docker.compose.container-number": "1",
+        "com.docker.compose.depends_on": "",
+        "com.docker.compose.image": "sha256:cd370f99dbfb63a9541c3787c576352d0d22e78fa33ef9d831f97cbeee9667e9",
+        "com.docker.compose.oneoff": "False",
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.project.config_files": "/opt/hoptruth/test/harness/docker-compose.yml",
+        "com.docker.compose.project.working_dir": "/opt/hoptruth/test/harness",
+        "com.docker.compose.service": "ht-whoami-catchall",
+        "com.docker.compose.version": "2.40.3",
+        "org.opencontainers.image.created": "2026-07-29T15:40:56Z",
+        "org.opencontainers.image.description": "Tiny Go webserver that prints OS information and HTTP request to output",
+        "org.opencontainers.image.documentation": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.revision": "1ce75d01b6978863647da42557a707a479da3a51",
+        "org.opencontainers.image.source": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.title": "whoami",
+        "org.opencontainers.image.url": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.version": "1.12.0",
+        "traefik.enable": "true",
+        "traefik.http.routers.ht-catchall.entrypoints": "web",
+        "traefik.http.routers.ht-catchall.priority": "1",
+        "traefik.http.routers.ht-catchall.rule": "PathPrefix(`/`)",
+        "traefik.http.services.ht-catchall.loadbalancer.server.port": "80"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-edge",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {}
+    },
+    "Mounts": [],
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": null
+      },
+      "Networks": {
+        "ht-edge": {
+          "NetworkID": "51bbec38bcc4e68d222d715e37d5511e6d106cb280bb358a7cf4428d62876ad2",
+          "IPAddress": "172.20.0.3",
+          "IPPrefixLen": 16,
+          "Gateway": "172.20.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "3b0414f9622e051bb42108d45891cc1b94a1298bd88c5a52ed5daec409894156",
+    "Name": "/ht-desync-backend",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 1204802
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.config-hash": "5a7a5f061882916a9495078213c768e48d0ab5f1ab8b28a48d260fd0ffbca316",
+        "com.docker.compose.container-number": "1",
+        "com.docker.compose.depends_on": "",
+        "com.docker.compose.image": "sha256:7d50af6b4aac275adc3fefced4bf81187c85ce7b97415bfdd0e27603d9229c6f",
+        "com.docker.compose.oneoff": "False",
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.project.config_files": "/opt/hoptruth/test/harness/docker-compose.yml",
+        "com.docker.compose.project.working_dir": "/opt/hoptruth/test/harness",
+        "com.docker.compose.service": "ht-desync-backend",
+        "com.docker.compose.version": "2.40.3",
+        "traefik.enable": "true",
+        "traefik.http.middlewares.ht-desync-auth.basicauth.users": "admin:$apr1$H6uskkkW$IgXLP6ewTrSuBkTrqE8wj/",
+        "traefik.http.routers.ht-desync.entrypoints": "web",
+        "traefik.http.routers.ht-desync.middlewares": "ht-desync-auth",
+        "traefik.http.routers.ht-desync.priority": "100",
+        "traefik.http.routers.ht-desync.rule": "Host(`desync.hoptruth.local`) && PathPrefix(`/desync`)",
+        "traefik.http.services.ht-desync.loadbalancer.server.port": "80"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-edge",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18082"
+          }
+        ]
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/opt/hoptruth/test/harness/desync_server.py",
+        "Destination": "/app/desync_server.py",
+        "RW": false,
+        "Mode": "ro"
+      }
+    ],
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18082"
+          }
+        ]
+      },
+      "Networks": {
+        "ht-edge": {
+          "NetworkID": "51bbec38bcc4e68d222d715e37d5511e6d106cb280bb358a7cf4428d62876ad2",
+          "IPAddress": "172.20.0.2",
+          "IPPrefixLen": 16,
+          "Gateway": "172.20.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "6e18c423ca6ef2c5c995471e10d2cf42a4f41a7d2ac8d0c2f70039dfda33c1b8",
+    "Name": "/ht-sock-exposed",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 1204872
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.config-hash": "25e3d2e3031a9819b633d266af6e900b1ad4d5fe91ba1a07f92fdfa8d3074058",
+        "com.docker.compose.container-number": "1",
+        "com.docker.compose.depends_on": "",
+        "com.docker.compose.image": "sha256:cd370f99dbfb63a9541c3787c576352d0d22e78fa33ef9d831f97cbeee9667e9",
+        "com.docker.compose.oneoff": "False",
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.project.config_files": "/opt/hoptruth/test/harness/docker-compose.yml",
+        "com.docker.compose.project.working_dir": "/opt/hoptruth/test/harness",
+        "com.docker.compose.service": "ht-sock-exposed",
+        "com.docker.compose.version": "2.40.3",
+        "org.opencontainers.image.created": "2026-07-29T15:40:56Z",
+        "org.opencontainers.image.description": "Tiny Go webserver that prints OS information and HTTP request to output",
+        "org.opencontainers.image.documentation": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.revision": "1ce75d01b6978863647da42557a707a479da3a51",
+        "org.opencontainers.image.source": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.title": "whoami",
+        "org.opencontainers.image.url": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.version": "1.12.0"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-isolated-a",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {
+        "80/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "9000"
+          }
+        ]
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/var/run/docker.sock",
+        "Destination": "/var/run/docker.sock",
+        "RW": true,
+        "Mode": "rw"
+      }
+    ],
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "9000"
+          }
+        ]
+      },
+      "Networks": {
+        "ht-isolated-a": {
+          "NetworkID": "df5fb8d60aa9d4874303e187159fafc044ab0ee9a4e5d262c864531f62c82fef",
+          "IPAddress": "172.18.0.2",
+          "IPPrefixLen": 16,
+          "Gateway": "172.18.0.1"
+        }
+      }
+    }
+  },
+  {
+    "Id": "4a00d75d01662294892cc62aa274b25238f4dc7300a0f378d3b28199257e6402",
+    "Name": "/ht-isolated-peer",
+    "State": {
+      "Running": true,
+      "Status": "running",
+      "Pid": 1204997
+    },
+    "Config": {
+      "ExposedPorts": {
+        "80/tcp": {}
+      },
+      "Labels": {
+        "com.docker.compose.config-hash": "648454b040040d90311c0870f57f868efc8de98e2d5a1d4bb6fcc23ef907e0ca",
+        "com.docker.compose.container-number": "1",
+        "com.docker.compose.depends_on": "",
+        "com.docker.compose.image": "sha256:cd370f99dbfb63a9541c3787c576352d0d22e78fa33ef9d831f97cbeee9667e9",
+        "com.docker.compose.oneoff": "False",
+        "com.docker.compose.project": "hoptruth-lab",
+        "com.docker.compose.project.config_files": "/opt/hoptruth/test/harness/docker-compose.yml",
+        "com.docker.compose.project.working_dir": "/opt/hoptruth/test/harness",
+        "com.docker.compose.service": "ht-isolated-peer",
+        "com.docker.compose.version": "2.40.3",
+        "org.opencontainers.image.created": "2026-07-29T15:40:56Z",
+        "org.opencontainers.image.description": "Tiny Go webserver that prints OS information and HTTP request to output",
+        "org.opencontainers.image.documentation": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.revision": "1ce75d01b6978863647da42557a707a479da3a51",
+        "org.opencontainers.image.source": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.title": "whoami",
+        "org.opencontainers.image.url": "https://github.com/traefik/whoami",
+        "org.opencontainers.image.version": "1.12.0"
+      }
+    },
+    "HostConfig": {
+      "NetworkMode": "ht-isolated-b",
+      "Privileged": false,
+      "CapAdd": null,
+      "CapDrop": null,
+      "PortBindings": {}
+    },
+    "Mounts": [],
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": null
+      },
+      "Networks": {
+        "ht-isolated-b": {
+          "NetworkID": "58df8199e37758f56ebd9cc8962339efba35332005f56b5c54ddaf7402a7d52e",
+          "IPAddress": "172.19.0.2",
+          "IPPrefixLen": 16,
+          "Gateway": "172.19.0.1"
+        }
+      }
+    }
+  }
+]

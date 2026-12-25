@@ -1,0 +1,6 @@
+{
+  "schema_version": "1",
+  "scenario": "vulnerable",
+  "synthetic": true,
+  "notes": "SYNTHETIC fixture generated without root sudo access; sanitized RFC 5737 / RFC 1918 IPs only, no real hostnames or secrets"
+}
